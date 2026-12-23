@@ -1,6 +1,9 @@
 # On the Exponents of Distribution of Gaussian Primes and Smooth Gaussian Integers
 
-**Author:** Leonardo Arzeno ([ORCID: 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25559789.svg)](https://doi.org/10.5281/zenodo.25559789)
+
+**Author:** Leonardo Arzeno ([ORCID: 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
+**Zenodo Preprint (v1.0.0):** [https://doi.org/10.5281/zenodo.25559789](https://doi.org/10.5281/zenodo.25559789) (Concept DOI: [10.5281/zenodo.25559788](https://doi.org/10.5281/zenodo.25559788))
 
 ## Main Results
 
