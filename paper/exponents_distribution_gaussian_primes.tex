@@ -1,0 +1,700 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={On the Exponents of Distribution of Gaussian Primes and Smooth Gaussian Integers},
+  pdfauthor={Leonardo Arzeno}]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\Tnorm}[1]{\|#1\|_{\Z[i]}}
+
+\title[Exponents of Distribution in {$\mathbb{Z}[i]$}]{On the Exponents of Distribution of Gaussian Primes\\ and Smooth Gaussian Integers}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-0536-4673}{0009-0006-0536-4673}.}
+\date{December 23, 2026}
+
+\subjclass[2020]{Primary 11N36, 11R44; Secondary 11L05, 11F72, 11N25}
+\keywords{Gaussian primes, smooth Gaussian integers, level of distribution, Gaussian twin primes, Chen's theorem, Kloosterman sums, spectral large sieve}
+
+\begin{document}
+
+\begin{abstract}
+We eliminate all dependence on the generalized Selberg eigenvalue conjecture and on Blomer--Brumley's Ramanujan--Petersson bound in the equidistribution of Gaussian primes and smooth Gaussian integers in arithmetic progressions. Unconditionally, for any fixed nonzero residue $a \in \Z[i]$ and $\ep > 0$, we establish level of distribution $X^{5/8 - \ep}$ for Gaussian primes of norm $\le X$ with triply well-factorable weights (improving our previous $\frac{66}{107} - \ep$), level $X^{3/5 - \ep}$ for upper-bound well-factorable linear sieve weights, and level $X^{5/8 - \ep}$ for $Y$-smooth Gaussian integers with arbitrary $1$-bounded weights. The proof transfers Pascadi's additively structured large sieve to $\SL_2(\Z[i])$ via a two-dimensional Gaussian Cilleruelo--Garaev estimate on disks and smooth radial bilinear Kloosterman bounds, combined with Watt's published Theorem~9 on $\SL_2(\Z[i])$ (at trivial nebentypus $q_0 = 1$) for multiplicative convolutions. As applications, for every even shift $h \in (1+i)\Z[i] \setminus \{0\}$ (including $h = 1+i$ and $h = 2$), we prove the unconditional Gaussian twin prime upper bounds $\pi_{2,\Z[i]}(X; h) \le (\frac{10}{3} + o(1))\,\Pi_{\Z[i]}(X; h)$ (directly from the $s = 2$ linear sieve) and $\pi_{2,\Z[i]}(X; h) \le (3.203 + o(1))\,\Pi_{\Z[i]}(X; h)$, refine Chen's theorem in $\Z[i]$ to $\pi_{1,2,\Z[i]}(X; h) \ge (1.1032 - o(1))\,\Pi_{\Z[i]}(X; h)$, and obtain $\#\{\N(\alpha) \le X : P^+(\alpha), P^+(\alpha + h) \le Y\} \ll_\ep X\,\varrho(u)^{1 + 5/8 - \ep}$ for consecutive smooth Gaussian integers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In a companion work~\cite{Arz26g}, we established the first unconditional level of distribution beyond $1/2$ for primes over a number field $K \neq \Q$, proving equidistribution of Gaussian primes $\varpi \in \OO = \Z[i]$ up to moduli of norm $X^{66/107 - \ep}$ ($\approx X^{0.61682}$) for triply well-factorable weights and $X^{4/7 - \ep}$ for well-factorable weights by combining the Bombieri--Friedlander--Iwaniec--Maynard--Lichtman dispersion framework~\cite{BFI86,May25,Lic23} with Watt's Theorem~10 on $\SL_2(\Z[i])$~\cite{Wat13} and Blomer--Brumley's bound $\theta = \frac{7}{64}$ ($\vartheta_{\mathrm{RP}} = \frac{7}{32}$) toward the generalized Selberg eigenvalue conjecture~\cite{BB11}. Under Selberg's conjecture ($\vartheta_{\mathrm{RP}} = 0$), that bound reaches $\frac{5}{8} - \ep = 0.625 - \ep$.
+
+Over $\Q$, Pascadi~\cite{Pas24,Pas25} recently eliminated the dependence on Selberg's eigenvalue conjecture altogether, proving unconditionally the exponent of distribution $\frac{5}{8} - \ep$ for both primes (with triply well-factorable weights) and smooth numbers (with arbitrary $1$-bounded weights), $\frac{3}{5} - \ep$ for upper-bound linear sieve weights, and the twin prime upper bound $3.203\,\Pi_2(x)$. Two spectral large sieve inequalities drive Pascadi's argument:
+\begin{enumerate}
+  \item Pascadi's~\cite{Pas24} fixed-level large sieve for exceptional Maass cusp forms weighted by \emph{additively structured} dispersion sequences $a_n = \sum_{h_1\ell_1 - h_2\ell_2 = n} \Phi_1(h_1/H)\Phi_2(h_2/H)\e(h_1\alpha_1 + h_2\alpha_2)$, proved via Cilleruelo--Garaev's counting bound on modular hyperbolas~\cite{CG11};
+  \item Watt's~\cite{Wat95} level-averaged large sieve for exceptional Maass forms weighted by \emph{multiplicative convolutions} $a_n = \sum_{n_1 n_2 = n} \Psi_1(n_1/N_1)\Psi_2(n_2/N_2)$.
+\end{enumerate}
+
+The key observation of this paper is that \emph{both} ingredients exist in full strength over $\OO = \Z[i]$ at trivial nebentypus ($q_0 = 1$):
+\begin{itemize}
+  \item The $\SL_2(\Z[i])$ analogue of Watt's multiplicative large sieve is \emph{already published} as \textbf{Theorem~9 of Watt~\cite[(1.3.16)]{Wat13}} (indeed, with a sharper saving $Q^2 / N$ on the level term than~\cite{Wat95}!).
+  \item Pascadi's additive large sieve transfers cleanly and with zero exponent loss to $\SL_2(\Z[i])$ once one proves a two-dimensional Gaussian Cilleruelo--Garaev bound on \emph{disks} in $\C$ (Lemma~\ref{lem:CG-Zi}) and uses \emph{smooth radial} weights $\Phi(|m|^2/M)$ in the bilinear Kloosterman bound (Proposition~\ref{prop:bilinear-Zi}), which eliminates two-dimensional rectangle anisotropy and preserves the exact rational-approximation exponents $M^{1/2}$ and $M^{2/3}$ together with the exact $L^1$-norm scaling $1 + H/L$ on $\C/\Z[i]$.
+\end{itemize}
+
+Throughout, let $\OO = \Z[i]$, measure $\alpha \in \OO$ and nonzero ideals $\mathfrak{a} = (\alpha) \subseteq \OO$ by norm $\N(\alpha) = |\alpha|^2$, and write $\pi_{\Z[i]}(X)$ (resp.\ $\pi_{\Z[i]}(X; \mathfrak{q}, a)$) for the count of Gaussian prime elements $\varpi \in \OO$ with $\N(\varpi) \le X$ (resp.\ also satisfying $\varpi \equiv a \pmod{\mathfrak{q}}$). Let $\varphi_{\Z[i]}(\mathfrak{q}) := |(\OO/\mathfrak{q})^\times|$, and recall the definitions of triply well-factorable weights and well-factorable linear sieve weights $\widetilde{\lambda}_{\mathfrak{q}}^\pm$ supported on $\mathcal{D}_{\Z[i]}^{\mathrm{well}}(D)$ from~\cite{Arz26g,Pas25}. Define the Selberg-free piecewise level function (balance point $\mu_0 = \frac{1}{4}$) by
+\begin{equation}\label{eq:vartheta-t-Zi}
+  \bm{\vartheta}(t) := \min\!\left(\frac{1 + t}{2},\; 1 - \frac{3}{2} t\right) \in \left[\frac{1}{2},\, \frac{5}{8}\right],
+\end{equation}
+and for $\frac{1}{4} \ge t_1 \ge t_2 \ge t_3 \ge 0$ and small $\delta > 0$, define
+\begin{equation}\label{eq:vartheta-123-Zi}
+\begin{aligned}
+  \bm{\vartheta}(t_1, t_2, t_3) := \max\Bigl\{&\bm{\vartheta}(t_1),\; \bm{\vartheta}(t_2),\; \bm{\vartheta}(t_1+t_2),\; \bm{\vartheta}(t_1+t_2+t_3),\; w(t_1, t_2, t_3),\; w(t_2, t_1, t_3), \\
+  &\psi\bigl(\bm{\vartheta}(t_1+t_3),\, t_1 + 2t_2 + t_3\bigr),\; \psi\bigl(\bm{\vartheta}(t_2+t_3),\, 2t_1 + t_2 + t_3\bigr)\Bigr\},
+\end{aligned}
+\end{equation}
+where $\psi(x, y) := x\cdot\1_{x \ge y + 2\delta}$ and $w(t_1, t_2, t_3) := \psi\bigl(\min\{\frac{5 - 3t_3}{8},\, 1 - 2t_2 - 2\delta\},\; \frac{1 + t_1}{2}\bigr)$ (incorporating Pascadi's correction $w(t_2, t_1, t_3)$ of the typographical order in~\cite[(6.4)]{Lic23}).
+
+\begin{theorem}[Unconditional level $5/8$ for Gaussian primes and $3/5$ for $\widetilde{\lambda}^+$]\label{thm:primes-58}
+Let $a \in \OO \setminus \{0\}$ be fixed, and let $A, \ep > 0$. Assume one of the following:
+\begin{enumerate}
+  \item[\textup{(i)}] $Q \le X^{5/8 - \ep}$ and $(\lambda_{\mathfrak{q}})$ is triply well-factorable of level $Q$;
+  \item[\textup{(ii)}] $Q \le X^{3/5 - \ep}$ and $(\lambda_{\mathfrak{q}}) = (\widetilde{\lambda}_{\mathfrak{q}}^+)$ are the upper-bound well-factorable linear sieve weights of level $Q$;
+  \item[\textup{(iii)}] $(\lambda_{\mathfrak{q}}) = (\widetilde{\lambda}_{\mathfrak{q}}^\pm)$ are well-factorable linear sieve weights of level $Q = X^{\vartheta_0}$ restricted to ideals with largest prime ideal norms $\N(\mathfrak{p}_i) \in (X^{t_i}, X^{t_i(1+\ep^9)}]$ ($i \le r$), with either $\vartheta_0 \le \bm{\vartheta}(t_1) - \ep$, or $t_1 \le \frac14$, $r \ge 3$, and $\vartheta_0 \le \bm{\vartheta}(t_1, t_2, t_3) - \ep$.
+\end{enumerate}
+Then, uniformly as $X \to \infty$,
+\begin{equation}\label{eq:primes-58}
+  \sum_{\substack{\N(\mathfrak{q}) \le Q \\ (\mathfrak{q}, (a)) = \OO}}
+  \lambda_{\mathfrak{q}} \left(\pi_{\Z[i]}(X; \mathfrak{q}, a) - \frac{\pi_{\Z[i]}(X)}{\varphi_{\Z[i]}(\mathfrak{q})}\right)
+  \ll_{a, A, \ep} \frac{X}{(\log X)^A}.
+\end{equation}
+\end{theorem}
+
+For any even Gaussian shift $h \in (1+i)\OO \setminus \{0\}$ (in particular the closest twin shifts $h = 1+i$ and $h = 2$), recall from~\cite{Arz26g} the Gaussian twin singular series and Hardy--Littlewood density
+\[
+  \mathfrak{C}_{\Z[i]}(h) := \prod_{\mathfrak{p} \mid (h)} \frac{\N(\mathfrak{p})}{\N(\mathfrak{p}) - 1} \prod_{\mathfrak{p} \nmid (h)} \frac{1 - 2/\N(\mathfrak{p})}{(1 - 1/\N(\mathfrak{p}))^2}, \qquad
+  \Pi_{\Z[i]}(X; h) := \frac{16}{\pi}\,\mathfrak{C}_{\Z[i]}(h)\,\frac{X}{(\log X)^2},
+\]
+and set $\pi_{2,\Z[i]}(X; h) := \#\{\varpi \in \OO \text{ prime} : \N(\varpi) \le X,\ \varpi + h \text{ prime}\}$ and $\pi_{1,2,\Z[i]}(X; h) := \#\{\varpi \in \OO \text{ prime} : \N(\varpi) \le X,\ \Omega_{\Z[i]}(\varpi + h) \le 2\}$.
+
+\begin{theorem}[Gaussian twin prime upper bounds below $3.203$]\label{thm:twins-3203}
+Let $h \in (1+i)\OO \setminus \{0\}$ be any fixed even Gaussian integer. Unconditionally as $X \to \infty$:
+\begin{enumerate}
+  \item[\textup{(i)}] \textup{(Direct $s = 2$ upper-bound linear sieve, $\bm{\vartheta}^+ = \frac35$)}
+  \[
+    \pi_{2, \Z[i]}(X; h) \;\le\; \left(\frac{10}{3} + o(1)\right)\Pi_{\Z[i]}(X; h) \;\le\; (3.3334 + o(1))\,\Pi_{\Z[i]}(X; h).
+  \]
+  \item[\textup{(ii)}] \textup{(Wu--Lichtman--Pascadi iterated linear sieve with $\mu_0 = \frac14$)}
+  \[
+    \pi_{2, \Z[i]}(X; h) \;\le\; (3.2026 + o(1))\,\Pi_{\Z[i]}(X; h) \;\le\; (3.203 + o(1))\,\Pi_{\Z[i]}(X; h).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Quantitative Chen's theorem in {$\Z[i]$} via level $5/8$ and $3/5$]\label{thm:chen-58}
+Let $h \in (1+i)\OO \setminus \{0\}$ be any fixed even Gaussian integer. Unconditionally as $X \to \infty$,
+\begin{equation}\label{eq:chen-58}
+  \pi_{1, 2, \Z[i]}(X; h) \;\ge\; (1.1032 - o(1))\,\Pi_{\Z[i]}(X; h).
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Branch clarification for {$t \in (\frac27, \frac13]$}]\label{rem:branch-clarification}
+In~\cite[(6.2)]{Lic23}, the formula $\bm{\vartheta}_0(t) = \frac{1 - (3/2 - 2\theta)t}{1 + \theta}$ for $t > \mu_0$ omits the second branch $1 - \frac32 t$ of the critical interval $u = \min\bigl(\frac{1 - (1+\theta)\vartheta}{3/2 - 2\theta},\, \frac{2 - 2\vartheta}{3}\bigr)$ in~\cite[(6.6)]{Lic23}; this omission is inactive for twin primes ($t \le 0.275 < \frac27$) but becomes active on $t \in (\frac27, \frac13]$ (where restoring the branch $1 - \frac32 t$ updates the level-$\frac{66}{107}$ Chen constant of~\cite{Arz26g} from $1.1006$ to $1.0510$). Theorem~\ref{thm:chen-58} uses the exact piecewise minimum $\bm{\vartheta}(t) = \min\bigl(\frac{1+t}{2}, 1 - \frac32 t\bigr)$ throughout $t \in [\alpha, \frac13]$ together with Theorem~\ref{thm:primes-58}(ii) ($\bm{\vartheta}^+ = \frac35$) on the Chen-switched upper-bound sum $T_3$, giving the rigorous lower bound $1.103275 > 1.1032$ (a net gain of $+0.0522$ over level $\frac{66}{107}$).
+\end{remark}
+
+Finally, let $P^+(\alpha)$ denote the largest prime ideal norm dividing $(\alpha) \subseteq \OO$, and define the smooth Gaussian integer counts
+\[
+  \Psi_{\Z[i]}(X, Y) := \#\{\alpha \in \OO : 0 < \N(\alpha) \le X,\ P^+(\alpha) \le Y\},
+\]
+\[
+  \Psi_{\Z[i], \mathfrak{q}}(X, Y) := \#\{\alpha \in \OO : 0 < \N(\alpha) \le X,\ P^+(\alpha) \le Y,\ (\alpha, \mathfrak{q}) = \OO\},
+\]
+and $\Psi_{\Z[i]}(X, Y; a, \mathfrak{q}) := \#\{\alpha \in \OO : 0 < \N(\alpha) \le X,\ P^+(\alpha) \le Y,\ \alpha \equiv a \pmod{\mathfrak{q}}\}$. Let $\varrho(u)$ be the Dickman function.
+
+\begin{theorem}[Smooth Gaussian integers in APs up to $X^{5/8 - \ep}$ and consecutive smooth pairs]\label{thm:smooth-58}
+Let $a \in \OO \setminus \{0\}$ be fixed and $A, \ep > 0$. There exists $C = C(a, A, \ep) > 0$ such that for all $Y \in [(\log X)^C, X^{1/C}]$ and $Q \le X^{5/8 - \ep}$,
+\begin{equation}\label{eq:smooth-58}
+  \sum_{\substack{\N(\mathfrak{q}) \le Q \\ (\mathfrak{q}, (a)) = \OO}}
+  \left|\Psi_{\Z[i]}(X, Y; a, \mathfrak{q}) - \frac{\Psi_{\Z[i], \mathfrak{q}}(X, Y)}{\varphi_{\Z[i]}(\mathfrak{q})}\right|
+  \ll_{a, A, \ep} \frac{\Psi_{\Z[i]}(X, Y)}{(\log X)^A}.
+\end{equation}
+Furthermore, for any fixed shift $h \in \OO \setminus \{0\}$ and $u := (\log X)/\log Y$ with $Y \in [(\log X)^C, X^{1/C}]$,
+\begin{equation}\label{eq:consec-smooth-Zi}
+  \#\{\alpha \in \OO : 0 < \N(\alpha) \le X,\ P^+(\alpha) \le Y,\ P^+(\alpha + h) \le Y\}
+  \;\ll_{h, \ep}\; X\,\varrho(u)^{1 + 5/8 - \ep}.
+\end{equation}
+\end{theorem}
+
+\section{Preliminaries on \texorpdfstring{$\Z[i]$}{Z[i]} and Watt's Theorem~9 on \texorpdfstring{$\SL_2(\Z[i])$}{SL2(Z[i])}}\label{sec:prelim}
+
+Write $\e_{\C}(z) := \exp(2\pi i \Ree z)$ for $z \in \C$, and for $\alpha \in \C/\Z[i]$ let $\Tnorm{\alpha} := \min_{n \in \Z[i]} |\alpha - n|$ be the Euclidean distance to the nearest Gaussian integer. For $u, v, w \in \OO$ ($w \neq 0$), the simple Gaussian Kloosterman sum is
+\[
+  S_{\Z[i]}(u, v; w) := \sum_{\substack{x \bmod w\OO \\ (x, w) \sim 1}} \e_{\C}\!\left(\frac{u \overline{x} + v x}{w}\right),
+\]
+satisfying the Weil bound $|S_{\Z[i]}(u, v; w)| \ll \tau_\OO(w)\,\N(u, v, w)^{1/2}\,\N(w)^{1/2}$ and, whenever $(f, w) \sim 1$, the exact shift identity
+\begin{equation}\label{eq:Kl-shift-Zi}
+  S_{\Z[i]}(m\overline{r}, f n; w) = S_{\Z[i]}(f m\overline{r}, n; w)
+\end{equation}
+(by the change of variables $x \mapsto \overline{f} x$ in $(\OO/w\OO)^\times$; verified numerically to $1.12 \times 10^{-13}$ in \texttt{verify\_\allowbreak exponents\_\allowbreak distribution\_\allowbreak Zi.py}).
+
+\subsection{Kuznetsov trace formula on \texorpdfstring{$\Gamma_0(q) \le \SL_2(\Z[i])$}{Gamma0(q) <= SL2(Z[i])} at trivial character}
+For a nonzero Gaussian integer level $q \in \OO$ and $\Gamma = \Gamma_0(q) \le \SL_2(\Z[i])$ (trivial nebentypus), let $V$ run over irreducible cuspidal subspaces of ${}^0 L^2(\Gamma\backslash\SL_2(\C))$ with spectral parameters $(\nu_V, p_V) \in (i[0, \infty) \times \Z) \cup ((0, \theta_{\max}] \times \{0\})$ (where $\theta_{\max} \le \frac{7}{32}$ by Blomer--Brumley~\cite{BB11}) and modified Fourier coefficients $c_V^{\mathfrak{c}}(n; \nu_V, p_V)$ at a cusp $\mathfrak{c}$ (Watt~\cite[\S1.1]{Wat13}). We only use cusps $\mathfrak{a} = 1/s$ with $q = r s$, $(r, s) \sim 1$, and scaling matrices $g_\infty = I_2$ and $g_{1/s} = \bigl(\begin{smallmatrix}\sqrt{r} & t/\sqrt{r} \\ s\sqrt{r} & u\sqrt{r}\end{smallmatrix}\bigr)$ ($r u - s t = 1$), so that $|\mu(\mathfrak{a})|^2 = \N(q)^{-1}$, ${}^{\mathfrak{a}}\mathcal{C}^{\mathfrak{a}} = q\OO \setminus \{0\}$, $S_{\mathfrak{a}, \mathfrak{a}}(m, n; \ell q) = S_{\Z[i]}(m, n; \ell q)$, ${}^{1/s}\mathcal{C}^\infty = \{p s \sqrt{r} : (p, r) \sim 1\}$, and $S_{1/s, \infty}(m, n; p s\sqrt{r}) = S_{\Z[i]}(\overline{r} m, n; p s)$~\cite[(1.3.4)--(1.3.5), (1.4.3)--(1.4.4)]{Wat13}.
+
+\begin{lemma}[Watt's Kuznetsov lower bound for the exceptional spectrum~\cite{Wat13}]\label{lem:Watt-Kuz}
+Let $q \in \OO \setminus \{0\}$, $\mathfrak{a} \in \{\infty, 1/s\}$ with $|\mu(\mathfrak{a})|^2 = \N(q)^{-1}$, $N \ge 1$, $X \ge 2$, and let $(a_n)$ be complex numbers supported on $N/2 < \N(n) \le N$ in $\OO$. Let $\Phi \in C_c^\infty([1/2, 2])$ be nonnegative with $\int_0^\infty \Phi(r)\,dr/r > 0$, and put $f_X(z) := \Phi\bigl(\frac{X|z|^2}{4\pi^2}\bigr)$ for $z \in \C^*$. Then for every $\ep > 0$,
+\begin{equation}\label{eq:Watt-Kuz-exc}
+\begin{aligned}
+  \sum_{\substack{V \\ \nu_V > 0}}^{(\Gamma_0(q))} X^{\nu_V} \Biggl|\sum_{N/2 < \N(n) \le N} a_n\, c_V^{\mathfrak{a}}(n; \nu_V, 0)\Biggr|^2
+  &\;\ll_\ep\; (\log X)\left(1 + \frac{N^{1+\ep}}{\N(q)}\right)\|a_N\|_2^2 \\
+  &\qquad + \Biggl|\sum_{\substack{0 \neq c \in q\OO}} \frac{1}{\N(c)} \sum_{m, n \in \OO} \overline{a_m}\, a_n\, S_{\Z[i]}(m, n; c)\, \Phi\!\left(\frac{|m n|\, X}{\N(c)}\right)\Biggr|.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Watt's Corollary to Theorems~1 and~2~\cite[(1.2.15)]{Wat13} to $\mathfrak{a} = \mathfrak{b}$ and $a_n = b_n$ with test function $f_X(z) = \Phi(X|z|^2/(4\pi^2))$ (supported on $|z| \asymp X^{-1/2}$ with $Y = 1$). By Watt's Lemma~2.3~\cite[(1.2.18)]{Wat13}, for every exceptional $\nu_V \in (0, \frac12]$ we have $\mathbf{K}f_X(\nu_V, 0) \gg \min(\log X, \nu_V^{-1}) X^{\nu_V} \gg X^{\nu_V}$ (using $\nu_V \le \frac12$ and $X \ge 2$). Moving the non-exceptional $O$-term of~\cite[(1.2.15)]{Wat13} to the right-hand side gives~\eqref{eq:Watt-Kuz-exc}.
+\end{proof}
+
+\subsection{Gaussian multiplicative large sieve from Watt (2013) Theorem~9}
+We now observe that the $\SL_2(\Z[i])$ analogue of Pascadi's multiplicative large sieve~\cite[Proposition~3.4]{Pas25} (originally~\cite[Theorem~2]{Wat95} over $\Q$) is an immediate corollary of Watt's published Theorem~9~\cite[(1.3.16)]{Wat13}.
+
+\begin{proposition}[Gaussian multiplicative-convolution large sieve on {$\SL_2(\Z[i])$}]\label{prop:LS-mult-Zi}
+Let $\ep > 0$, $Q, M_1, M_2 \ge 1$, $M = M_1 M_2$, $Z \ge 1$, and $t \in \R$. Let $\Psi_1, \Psi_2 : \C \to \C$ be smooth, supported on $\frac12 M_j \le |z|^2 \le M_j$, and satisfying $(Z^{-1}|z|)^{j+k} \partial_x^j \partial_y^k \Psi_i(x + iy) \ll_{j,k} 1$ for all $j, k \ge 0$. Then for every
+\begin{equation}\label{eq:X1-mult-Zi}
+  1 \;\le\; X \;\ll\; \frac{Q^2}{M_1^2 M_2},
+\end{equation}
+we have
+\begin{equation}\label{eq:LS-mult-Zi}
+\begin{aligned}
+  \sum_{Q/2 < \N(q) \le Q} \sum_{\substack{V \\ \nu_V > 0}}^{(\Gamma_0(q))} X^{\nu_V}
+  \Biggl|\sum_{n_1, n_2 \in \OO} \Psi_1(n_1)\Psi_2(n_2)\,|n_1 n_2|^{2it}\, c_V^\infty(n_1 n_2; \nu_V, 0)\Biggr|^2 \\
+  \;\ll_\ep\; (Z + |t|)^{11} Q^\ep (Q + M) M^{1+\ep}.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Watt~\cite[Theorem~9, (1.3.16)]{Wat13} with $(H, K, N, \delta) = (M_1, M_2, M, Z^{-1})$ and $\vartheta = \theta_{\max} \le \frac{7}{32} < \frac12$, the left-hand side of~\eqref{eq:LS-mult-Zi} is
+\[
+  \ll_\ep (Z + |t|)^{11} \left(\left(1 + \frac{X}{Q^2 M^{-1}}\right)^{\!\vartheta} Q + \left(1 + \frac{X}{M_1 + M_2}\right)^{\!\vartheta} M\right) Q^\ep M^{1+\ep}.
+\]
+Under~\eqref{eq:X1-mult-Zi}, we have $\frac{X}{Q^2 M^{-1}} \ll \frac{1}{M_1} \le 1$, so the first term is $\ll Q$. For the second term, the exact algebraic identity $(M_1^2 M_2)(M_1 + M_2) - (M_1 M_2)^2 = M_1^3 M_2 > 0$ (certified in Lean~4 as \texttt{watt\_theorem9\_multiplicative\_implication}) gives $\frac{X}{M_1 + M_2} \ll \frac{Q^2}{M_1^2 M_2 (M_1 + M_2)} \le \frac{Q^2}{M^2}$. Hence:
+\begin{itemize}
+  \item if $M \le Q$, then $\bigl(\frac{X}{M_1 + M_2}\bigr)^\vartheta M \ll (Q^2 / M^2)^\vartheta M = Q^{2\vartheta} M^{1 - 2\vartheta} \le Q$ (since $2\vartheta \le \frac{7}{16} < 1$);
+  \item if $M > Q$, then $\frac{X}{M_1 + M_2} \ll \frac{Q^2}{M^2} < 1$, so $\bigl(1 + \frac{X}{M_1 + M_2}\bigr)^\vartheta M \ll M$.
+\end{itemize}
+In both cases the parenthetical factor is $\ll Q + M$, yielding~\eqref{eq:LS-mult-Zi}.
+\end{proof}
+
+\section{Gaussian Cilleruelo--Garaev Bound and Additive Spectral Large Sieve}\label{sec:additive-LS}
+
+We now prove the complete $\Z[i]$ analogue of Pascadi~\cite[Theorems~3 and~5.2]{Pas24}. Define the Gaussian Diophantine approximation quantity, for $M, N > 0$ and $\alpha, \beta \in \C/\Z[i]$, by
+\begin{equation}\label{eq:T-Zi}
+  T_{M, N}^{\Z[i]}(\alpha, \beta) := \min_{t \in \OO \setminus \{0\}} \Bigl(\N(t) + M \Tnorm{t\alpha}^2 + N \Tnorm{t\beta}^2\Bigr), \qquad
+  T_M^{\Z[i]}(\alpha) := \min_{t \in \OO \setminus \{0\}} \Bigl(\N(t) + M \Tnorm{t\alpha}^2\Bigr).
+\end{equation}
+Notice that $T_{M, N}^{\Z[i]}$ is nondecreasing in $M, N$, satisfies $T_{M, N}^{\Z[i]}(-\alpha, \beta) = T_{M, N}^{\Z[i]}(\alpha, \beta)$, and obeys the shift bound
+\begin{equation}\label{eq:T-shift-Zi}
+  T_{M, N}^{\Z[i]}(\alpha + \gamma, \beta + \eta) \;\le\; 2\bigl(1 + M\Tnorm{\gamma}^2\bigr)\bigl(1 + N\Tnorm{\eta}^2\bigr)\, T_{M, N}^{\Z[i]}(\alpha, \beta)
+\end{equation}
+(since $\Tnorm{t(\alpha+\gamma)}^2 \le 2\Tnorm{t\alpha}^2 + 2\N(t)\Tnorm{\gamma}^2$).
+
+\begin{lemma}[2D Gaussian Dirichlet pigeonhole]\label{lem:pigeonhole-Zi}
+For all $M \ge 1$ and $\alpha, \beta \in \C/\Z[i]$,
+\[
+  T_M^{\Z[i]}(\alpha) \;\ll\; M^{1/2}, \qquad\qquad T_{M, M}^{\Z[i]}(\alpha, \beta) \;\ll\; M^{2/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $T_M^{\Z[i]}(\alpha)$, set $K := \lceil M^{1/4} \rceil$. As $t$ ranges over the $(K + 1)^2 > K^2$ Gaussian integers $u + iv$ with $0 \le u, v \le K$, the points $t\alpha \in \C/\Z[i] \cong [0, 1)^2$ must have two distinct representatives $t_1, t_2$ in the same subsquare of side $1/K$. Then $t := t_1 - t_2 \neq 0$ has $\N(t) \le 2K^2 \ll M^{1/2}$ and $\Tnorm{t\alpha}^2 \le 2/K^2 \ll M^{-1/2}$, giving $\N(t) + M\Tnorm{t\alpha}^2 \ll M^{1/2}$.
+
+For $T_{M, M}^{\Z[i]}(\alpha, \beta)$, set $K := \lceil M^{1/6} \rceil$ and let $t = u + iv$ run over $0 \le u, v \le K^2$ ($(K^2 + 1)^2 > K^4$ points). Partitioning $(\C/\Z[i])^2 \cong [0, 1)^4$ into $K^4$ hypercubes of side $1/K$ yields $t = t_1 - t_2 \neq 0$ with $\N(t) \le 2K^4 \ll M^{2/3}$ and $\Tnorm{t\alpha}^2, \Tnorm{t\beta}^2 \le 2/K^2 \ll M^{-1/3}$, giving $\N(t) + M\Tnorm{t\alpha}^2 + M\Tnorm{t\beta}^2 \ll M^{2/3}$. (Both balances are certified in Lean~4 as \texttt{cilleruelo\_garaev\_2d\_exponents}.)
+\end{proof}
+
+\begin{lemma}[Gaussian Cilleruelo--Garaev bound on modular hyperbolas in disks]\label{lem:CG-Zi}
+Let $c \in \OO \setminus \{0\}$, $\lambda \in \OO$, $\alpha, \beta \in \C/\Z[i]$, and $0 < X, Y \ll \N(c)$. Then for every $\ep > 0$,
+\begin{equation}\label{eq:CG-Zi}
+\begin{aligned}
+  \#\Bigl\{(x, y) \in \OO^2 : |x - c\alpha|^2 \le X,\ |y - c\beta|^2 \le Y,\ x y \equiv \lambda \pmod{c}\Bigr\} \\
+  \;\ll_\ep\; \N(c)^\ep \left(\frac{X Y}{\N(c)}\, T_{\frac{\N(c)}{X}, \frac{\N(c)}{Y}}^{\Z[i]}(\alpha, \beta) + \N(\gcd(\lambda, c))\right).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the set is empty there is nothing to prove; otherwise pick a point $(a, b) \in \OO^2$ in the set, so $|a - c\alpha|^2 \le X$ and $|b - c\beta|^2 \le Y$. Shifting $(x, y) \mapsto (x + a, y + b)$, every solution satisfies $|x|^2 \le 4X$, $|y|^2 \le 4Y$, and $(x + a)(y + b) \equiv \lambda \pmod{c}$.
+
+Fix any $t \in \OO \setminus \{0\}$, and let $a', b', r \in \OO$ be minimal-norm residues modulo $c$ satisfying $a t \equiv a'$, $b t \equiv b'$, and $t(\lambda - a b) \equiv r \pmod{c}$ (so $|a'| = |c|\Tnorm{a t/c}$, $|b'| = |c|\Tnorm{b t/c}$, $|r| \le |c|/\sqrt{2}$). Scaling the congruence by $t$ yields $t x y + b' x + a' y \equiv r \pmod{c}$, so
+\[
+  z := \frac{t x y + b' x + a' y - r}{c} \in \OO, \qquad
+  (t x + a')(t y + b') = t(c z + r) + a' b' =: n(z) \in \OO.
+\]
+By the triangle inequality,
+\[
+  |z| \;\ll\; \frac{|t|\sqrt{X Y}}{|c|} + \Tnorm{\frac{b t}{c}}\sqrt{X} + \Tnorm{\frac{a t}{c}}\sqrt{Y} + 1 =: R_Z(t),
+\]
+so the number of Gaussian integers $z \in \OO$ in the disk $|z| \le R_Z(t)$ is
+\[
+  \ll R_Z(t)^2 \;\ll\; \frac{X Y}{\N(c)} \left(\N(t) + \frac{\N(c)}{X}\Tnorm{\frac{a t}{c}}^2 + \frac{\N(c)}{Y}\Tnorm{\frac{b t}{c}}^2\right) + 1.
+\]
+For each $z$ with $n(z) \neq 0$, unique factorization and the divisor bound in $\OO = \Z[i]$ allow at most $O_\ep(\N(c t)^\ep)$ pairs $(x, y)$ with $(t x + a')(t y + b') = n(z)$. When $n(z) = 0$, either $t x = -a'$ or $t y = -b'$, fixing one variable; if $x$ is fixed, $d := \gcd(x + a, c) \mid \gcd(\lambda, c)$ determines $y \pmod{c/d}$, giving $\ll 1 + \frac{Y}{\N(c)}\N(d) \le 1 + \frac{Y}{\N(c)}\N(\gcd(\lambda, c))$ solutions. Minimizing over $t \in \OO \setminus \{0\}$ (noting the minimum is attained at $\N(t) \ll \N(c)$) and applying~\eqref{eq:T-shift-Zi} with $\Tnorm{\frac{a}{c} - \alpha}^2 \le \frac{X}{\N(c)}$ and $\Tnorm{\frac{b}{c} - \beta}^2 \le \frac{Y}{\N(c)}$ yields~\eqref{eq:CG-Zi}.
+\end{proof}
+
+\begin{proposition}[Smooth radial bilinear Kloosterman bound over {$\Z[i]$}]\label{prop:bilinear-Zi}
+Let $c, a \in \OO \setminus \{0\}$, $1 \ll M, N \ll \N(c)$, $\alpha, \beta \in \C/\Z[i]$, and let $\Phi_1, \Phi_2 \in C_c^\infty([\frac14, 4])$ be fixed smooth functions. Then for every $\ep > 0$,
+\begin{equation}\label{eq:bilinear-expo-Zi}
+\begin{aligned}
+  \sum_{m, n \in \OO} \Phi_1\!\left(\frac{\N(m)}{M}\right) \Phi_2\!\left(\frac{\N(n)}{N}\right) \e_{\C}(m\alpha + n\beta)\, S_{\Z[i]}(a m, a n; c) \\
+  \;\ll_\ep\; \N(c)^\ep \Bigl(\N(c)\, T_{M, N}^{\Z[i]}(\alpha, \beta) + \N(\gcd(a, c)) M N\Bigr).
+\end{aligned}
+\end{equation}
+More generally, if $\mu, \nu$ are bounded-variation complex Borel measures on $\C/\Z[i]$ with inverse Fourier transforms $\check{\mu}(m) := \int_{\C/\Z[i]} \e_{\C}(m\alpha)\,d\mu(\alpha)$ and $\check{\nu}(n) := \int_{\C/\Z[i]} \e_{\C}(n\beta)\,d\nu(\beta)$, then
+\begin{equation}\label{eq:bilinear-freq-Zi}
+\begin{aligned}
+  &\sum_{m, n \in \OO} \Phi_1\!\left(\frac{\N(m)}{M}\right) \Phi_2\!\left(\frac{\N(n)}{N}\right) \check{\mu}(m)\,\check{\nu}(n)\, S_{\Z[i]}(a m, a n; c) \\
+  &\qquad\qquad \ll_\ep \N(c)^\ep \iint_{(\C/\Z[i])^2} \Bigl(\N(c)\, T_{M, N}^{\Z[i]}(\alpha, \beta) + \N(\gcd(a, c)) M N\Bigr)\, d|\mu|(\alpha)\, d|\nu|(\beta).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By CRT we reduce to $(a, c) \sim 1$ as in~\cite[Proposition~4.4]{Pas24}, losing at most $\varphi_{\Z[i]}(c)/\varphi_{\Z[i]}(c') \le \N(\gcd(a, c))$. Expanding $S_{\Z[i]}(a m, a n; c)$ and swapping sums gives
+\[
+  \sum_{x \in (\OO/c\OO)^\times}
+  \left(\sum_{m \in \OO} \Phi_1\!\left(\frac{\N(m)}{M}\right) \e_{\C}\!\left(m\left(\alpha + \frac{a x}{c}\right)\right)\right)
+  \left(\sum_{n \in \OO} \Phi_2\!\left(\frac{\N(n)}{N}\right) \e_{\C}\!\left(n\left(\beta + \frac{a \overline{x}}{c}\right)\right)\right).
+\]
+Because $\Phi_1(|z|^2 / M)$ is smooth and \emph{radial} on $\C \cong \R^2$, 2D Gaussian Poisson summation gives
+\[
+  \sum_{m \in \OO} \Phi_1\!\left(\frac{\N(m)}{M}\right) \e_{\C}(m\gamma)
+  = M \sum_{k \in \OO} \widetilde{\Phi}_1\!\left(M |\gamma - k|^2\right)
+  \;\ll_K\; M \bigl(1 + M\Tnorm{\gamma}^2\bigr)^{-K}
+\]
+for every $K \ge 1$ (avoiding any rectangular anisotropy!). Hence the contribution of pairs $(x, y) \equiv (a x_0, a\overline{x}_0) \pmod c$ with $M\Tnorm{\alpha + x/c}^2 > \N(c)^{\ep/2}$ or $N\Tnorm{\beta + y/c}^2 > \N(c)^{\ep/2}$ is $O_A(\N(c)^{-A})$. For the remaining pairs, $x y \equiv a^2 \pmod c$ with $|x + c\alpha|^2 \le X := \frac{\N(c)}{M}\N(c)^{\ep/2}$ and $|y + c\beta|^2 \le Y := \frac{\N(c)}{N}\N(c)^{\ep/2}$ (two genuine \emph{disks} in $\C$). Applying Lemma~\ref{lem:CG-Zi} and multiplying by $M N$ yields
+\begin{align*}
+  &\ll_\ep M N \cdot \N(c)^{\ep/4} \left(\frac{(\N(c)/M)(\N(c)/N)\N(c)^\ep}{\N(c)} T_{M, N}^{\Z[i]}(-\alpha, -\beta) + 1\right) \\
+  &= \N(c)^{O(\ep)} \Bigl(\N(c)\, T_{M, N}^{\Z[i]}(\alpha, \beta) + M N\Bigr),
+\end{align*}
+proving~\eqref{eq:bilinear-expo-Zi}. Integrating~\eqref{eq:bilinear-expo-Zi} against $d\mu(\alpha)\,d\nu(\beta)$ proves~\eqref{eq:bilinear-freq-Zi}.
+\end{proof}
+
+\begin{lemma}[2D Fourier transform of Gaussian dispersion coefficients]\label{lem:fourier-disp-Zi}
+Let $\ep > 0$, $H, L \gg 1$, and let $\ell_1, \ell_2 \in \OO \setminus \{0\}$ satisfy $\N(\ell_i) \asymp L$ and $(\ell_1, \ell_2) \sim 1$. Let $\alpha_1, \alpha_2 \in \C/\Z[i]$ and let $\Phi_1, \Phi_2 \in C_c^\infty([0, 4])$. Then the Gaussian dispersion sequence
+\[
+  a_n := \sum_{\substack{h_1, h_2 \in \OO \\ h_1 \ell_1 + h_2 \ell_2 = n}} \Phi_1\!\left(\frac{\N(h_1)}{H}\right) \Phi_2\!\left(\frac{\N(h_2)}{H}\right) \e_{\C}(h_1 \alpha_1 + h_2 \alpha_2)
+\]
+(supported on $\N(n) \ll H L$) has 2D Fourier transform $\widehat{a}(\alpha) := \sum_{n \in \OO} a_n \e_{\C}(-n\alpha)$ on $\C/\Z[i]$ obeying:
+\begin{equation}\label{eq:fourier-disp-Zi}
+  \widehat{a}(\alpha) \ll H^2, \qquad
+  \widehat{a}(\alpha) \ll_\ep H^{-100} \quad\text{unless } \max_{i \in \{1, 2\}} \Tnorm{\ell_i \alpha - \alpha_i} \le H^{\ep - 1/2},
+\end{equation}
+and consequently $\|\widehat{a}\|_{L^1(\C/\Z[i])} \ll_\ep H^{O(\ep)}\bigl(1 + \frac{H}{L}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Expanding $n = h_1 \ell_1 + h_2 \ell_2$ factors $\widehat{a}(\alpha) = \widehat{c}_1(\ell_1 \alpha - \alpha_1)\,\widehat{c}_2(\ell_2 \alpha - \alpha_2)$ where $\widehat{c}_i(\gamma) = \sum_{h \in \OO} \Phi_i(\N(h)/H)\e_{\C}(-h\gamma)$. By 2D radial Poisson summation, $\widehat{c}_i(\gamma) \ll H$ always and $\widehat{c}_i(\gamma) \ll_\ep H^{-200}$ whenever $\Tnorm{\gamma} > H^{\ep - 1/2}$, proving~\eqref{eq:fourier-disp-Zi}.
+
+When $\Tnorm{\ell_i \alpha - \alpha_i} \le H^{\ep - 1/2}$ for $i = 1, 2$, there exist $m_1, m_2 \in \OO$ ($\N(m_i) \ll L$) with $\ell_i \alpha - \alpha_i = m_i + O(H^{\ep - 1/2})$, whence
+\[
+  \ell_1 m_2 - \ell_2 m_1 = \ell_2 \alpha_1 - \ell_1 \alpha_2 + O\bigl(H^{\ep - 1/2} L^{1/2}\bigr).
+\]
+Since $(\ell_1, \ell_2) \sim 1$ in the UFD $\OO = \Z[i]$, as $(m_1, m_2)$ runs over pairs with $\N(m_i) \ll L$, each Gaussian integer value of $\ell_1 m_2 - \ell_2 m_1$ is hit $O(1)$ times. The disk of radius $O(H^{\ep - 1/2} L^{1/2})$ in $\C$ contains $O(1 + H^{2\ep - 1} L)$ Gaussian integers, so at most $O(1 + H^{2\ep - 1} L)$ pairs $(m_1, m_2)$ occur. Each pair restricts $\alpha = (m_1 + \alpha_1)/\ell_1 + O(H^{\ep - 1/2} L^{-1/2})$ to a disk of 2D Lebesgue measure $O(H^{2\ep - 1} L^{-1})$. Multiplying by $H^2$ gives
+\[
+  \|\widehat{a}\|_{L^1(\C/\Z[i])} \;\ll_\ep\; H^2 \cdot \bigl(1 + H^{2\ep - 1} L\bigr) \cdot \bigl(H^{2\ep - 1} L^{-1}\bigr) + H^{-100} \;\ll_\ep\; H^{4\ep}\left(1 + \frac{H}{L}\right). \qedhere
+\]
+\end{proof}
+
+Combining Lemma~\ref{lem:Watt-Kuz}, Proposition~\ref{prop:bilinear-Zi}, and Lemma~\ref{lem:fourier-disp-Zi} now yields the Gaussian additive spectral large sieve on $\SL_2(\Z[i])$. For a measure $\mu$ on $\C/\Z[i]$ and $N \ge 1$, set $\mathcal{I}_N^{\Z[i]}(\mu) := \iint_{(\C/\Z[i])^2} T_{N, N}^{\Z[i]}(\alpha, \beta)\,d|\mu|(\alpha)\,d|\mu|(\beta)$.
+
+\begin{theorem}[Gaussian spectral large sieve with frequency concentration]\label{thm:LS-freq-Zi}
+Let $\ep > 0$, $X, A > 0$, $N \ge 1$, $q, a \in \OO \setminus \{0\}$, and $\mathfrak{a} \in \{\infty, 1/s\}$ with $|\mu(\mathfrak{a})|^2 = \N(q)^{-1}$. Let $f \in C_c^\infty([\frac14, 4])$ and let $\mu$ be a bounded-variation complex Borel measure on $\C/\Z[i]$ such that $a_n = f(\N(n)/N)\check{\mu}(n)$ for $N/2 < \N(n) \le N$. Suppose
+\begin{equation}\label{eq:LS-freq-cond-Zi}
+  A \;\gg\; \|a_N\|_2 + \frac{\sqrt{\N(\gcd(a, q))}\, N}{\sqrt{\N(q) + \N(a) N}}\,|\mu|(\C/\Z[i]), \qquad
+  X \;\ll\; \max\!\left(1,\, \frac{\N(q)}{\N(a) N}\right) \max\!\left(1,\, \frac{A^2}{\mathcal{I}_N^{\Z[i]}(\mu)}\right).
+\end{equation}
+Then
+\begin{equation}\label{eq:LS-freq-Zi}
+  \sum_{\substack{V \\ \nu_V > 0}}^{(\Gamma_0(q))} X^{\nu_V}
+  \Biggl|\sum_{N/2 < \N(n) \le N} a_n\, c_V^{\mathfrak{a}}(a n; \nu_V, 0)\Biggr|^2
+  \;\ll_\ep\; (\N(q a) N X)^{2\ep} \left(1 + \frac{\N(a) N}{\N(q)}\right) A^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $X \le 2$ the bound follows from Watt's Theorem~4~\cite[(1.3.1)]{Wat13}. For $X > 2$, apply Lemma~\ref{lem:Watt-Kuz} to the sequence $n' \mapsto a_{n'/a}\1_{a \mid n'}$: it suffices to bound
+\[
+  \mathcal{S} := \sum_{\substack{c \in q\OO \\ \N(c) \asymp \N(a) N X}} \frac{1}{\N(c)}
+  \sum_{m, n \in \OO} \overline{a_m}\, a_n\, S_{\Z[i]}(a m, a n; c)\,\Phi\!\left(\frac{\N(a)\sqrt{\N(m n)}\, X}{\N(c)}\right).
+\]
+If $\N(a) N X \le \N(q)/2$ the sum is empty. Otherwise, set $\Psi_c(z_1, z_2) := \overline{f(|z_1|^2)} f(|z_2|^2) \Phi\bigl(\frac{|z_1 z_2|\N(a) N X}{\N(c)}\bigr)$ on $\C^2 \cong \R^4$, insert radial cutoffs $\Phi_0(|z_1|^2)\Phi_0(|z_2|^2)$ equal to $1$ on $\operatorname{supp}(f)$, and separate $z_1 = m/\sqrt{N}$ and $z_2 = n/\sqrt{N}$ via 4D Fourier inversion $\Psi_c(z_1, z_2) = \iint_{\C^2} \widehat{\Psi}_c(\xi_1, \xi_2)\e_{\C}(\xi_1 z_1 + \xi_2 z_2)\,d\xi_1\,d\xi_2$, where $|\widehat{\Psi}_c(\xi_1, \xi_2)| \ll (1 + |\xi_1|^8)^{-1}(1 + |\xi_2|^8)^{-1}$. Applying Proposition~\ref{prop:bilinear-Zi} to each inner sum with shifted measures $\alpha \mapsto -\alpha + \xi_1/\sqrt{N}$, $\beta \mapsto \beta + \xi_2/\sqrt{N}$ and using~\eqref{eq:T-shift-Zi} (noting $1 + N|\xi_j/\sqrt{N}|^2 = 1 + |\xi_j|^2$) yields
+\[
+  \mathcal{S} \;\ll_\ep\; (\N(a) N X)^{2\ep} \left(\frac{\N(a) N X}{\N(q)}\,\mathcal{I}_N^{\Z[i]}(\mu) + \frac{\N(\gcd(a, q)) N^2}{\N(q)}\,|\mu|(\C/\Z[i])^2\right),
+\]
+which is $\ll_\ep (\N(q a) N X)^{2\ep} (1 + \N(a) N / \N(q)) A^2$ precisely under~\eqref{eq:LS-freq-cond-Zi}.
+\end{proof}
+
+\begin{corollary}[Gaussian additive large sieve for dispersion coefficients]\label{cor:LS-add-Zi}
+Let $\ep > 0$, $q, a, \ell_1, \ell_2 \in \OO \setminus \{0\}$ with $\N(\ell_i) \asymp L$, $(\ell_1, \ell_2) \sim 1$, $\N(q) \gg L^2$, and $(a, q) \sim 1$. Let $H \gg 1$, $N \ge 1$, $\alpha_1, \alpha_2 \in \C/\Z[i]$, and let $(a_n)$ be as in Lemma~\ref{lem:fourier-disp-Zi} (supported on $N/2 < \N(n) \le N$). Then~\eqref{eq:LS-freq-Zi} holds with
+\[
+  A := \|a_N\|_2 + \sqrt{N\left(\frac{H}{L} + \frac{H^2}{L^2}\right)}, \qquad
+  X \;\ll\; \frac{\N(q)}{\N(a) N} \cdot \max\!\left(1,\; \frac{N H}{(H + L) L \min_{i \in \{1, 2\}} T_H^{\Z[i]}(\alpha_i)}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Take $d\mu = \widehat{a}(\alpha)\,d\alpha$ on $\C/\Z[i]$ in Theorem~\ref{thm:LS-freq-Zi}. By Lemma~\ref{lem:fourier-disp-Zi}, $|\mu|(\C/\Z[i]) \ll_\ep H^{O(\ep)}(1 + H/L)$, and for $\alpha, \beta$ in the active support $\max_i \max(\Tnorm{\ell_i\alpha - \alpha_i}, \Tnorm{\ell_i\beta - \alpha_i}) \le H^{\ep - 1/2}$ we have for every $t \in \OO \setminus \{0\}$ (substituting $t' = t\ell_i$ in~\eqref{eq:T-Zi} and using $N \ll H L$):
+\begin{align*}
+  T_{N, N}^{\Z[i]}(\alpha, \beta)
+  &\;\le\; \N(t\ell_i) + N\Tnorm{t\ell_i\alpha}^2 + N\Tnorm{t\ell_i\beta}^2 \\
+  &\;\ll\; \N(t) L + N\N(t) H^{2\ep - 1} + N\Tnorm{t\alpha_i}^2
+  \;\ll\; H^{2\ep} L\left(\N(t) + \frac{N}{L}\Tnorm{t\alpha_i}^2\right).
+\end{align*}
+Minimizing over $t$ and $i \in \{1, 2\}$ gives $\mathcal{I}_N^{\Z[i]}(\mu) \ll_\ep H^{O(\ep)} L M_0 (1 + H/L)^2$, with $M_0 := \min_i T_{N/L}^{\Z[i]}(\alpha_i) \le \min_i T_H^{\Z[i]}(\alpha_i)$ (since $N/L \ll H$). Hence $A^2 / \mathcal{I}_N^{\Z[i]}(\mu) \gg H^{-O(\ep)} \frac{N H}{(H+L) L M_0}$, and~\eqref{eq:LS-freq-cond-Zi} holds since $\N(q) \gg L^2$ and $N \ll H L$.
+\end{proof}
+
+\section{Multilinear Gaussian Kloosterman Bounds}\label{sec:multilinear}
+
+We say that a tuple $(q, N, Z, (a_n)_{N/2 < \N(n) \le N}, A, Y)$ satisfies the \emph{Gaussian exceptional large sieve hypothesis} $\mathrm{LS}_{\Z[i]}$ if for every cusp $\mathfrak{a} \in \{\infty, 1/s\}$ of $\Gamma_0(q)$ ($|\mu(\mathfrak{a})|^2 = \N(q)^{-1}$), every $\xi \in \C$, and every $X \ll \frac{\N(q)}{N} \cdot \frac{Y}{1 + |\xi|^2}$,
+\[
+  \sum_{\substack{V \\ \nu_V > 0}}^{(\Gamma_0(q))} X^{\nu_V}
+  \Biggl|\sum_{N/2 < \N(n) \le N} a_n\,\e_{\C}\!\left(\frac{n\xi}{\sqrt{N}}\right) c_V^{\mathfrak{a}}(n; \nu_V, 0)\Biggr|^2
+  \;\ll_\ep\; (\N(q) N Z)^{O(\ep)} \left(1 + \frac{N}{\N(q)}\right) A^2.
+\]
+By Corollary~\ref{cor:LS-add-Zi} and~\eqref{eq:T-shift-Zi} (absorbing $\e_{\C}(n\xi/\sqrt{N})$ into $\alpha_i \mapsto \alpha_i + \ell_i\xi/\sqrt{N}$, which shifts $T_{N/L}^{\Z[i]}$ by at most $1 + |\xi|^2$), Gaussian dispersion coefficients satisfy $\mathrm{LS}_{\Z[i]}$ with $Y = \max\bigl(1, \frac{N H}{(H+L) L \min_i T_H^{\Z[i]}(\alpha_i)}\bigr)$!
+
+\begin{proposition}[Multilinear Gaussian Kloosterman sums: complete with multiplicative convolutions and incomplete]\label{prop:Kl-Zi}
+Let $R, S, N, M_1, M_2, C, D, Z \gg 1$ with $M = M_1 M_2$, and $Y, \ep > 0$. For all primary $r, s \in \OO$ with $\N(r) \sim R$, $\N(s) \sim S$, $(r, s) \sim 1$, let $w_{r, s} \in \C$, let $(r s, N, Z, (a_{n, r, s}), A_{r, s}, Y)$ satisfy $\mathrm{LS}_{\Z[i]}$, and let $\Phi_{r, s}$ be smooth compactly supported weights on norm-annuli with derivative loss $Z^{O(\ep)}$ in the $m_i, n, d$ variables. Then:
+\begin{enumerate}
+  \item[\textup{(i)}] \textup{(Complete with multiplicative convolution)}
+  \begin{equation}\label{eq:Kl-comp-Zi}
+  \begin{aligned}
+    &\sum_{\substack{\N(r) \sim R,\ \N(s) \sim S \\ (r, s) \sim 1}} w_{r, s}
+    \sum_{m_1, m_2 \in \OO} \sum_{\N(n) \sim N} a_{n, r, s}
+    \sum_{\substack{c \in \OO \\ (c, r) \sim 1}} \Phi_{r, s}(m_1, m_2, n, c)\, S_{\Z[i]}(m_1 m_2\overline{r}, n; s c) \\
+    &\quad \ll_\ep (R S M N C Z)^{O(\ep)}
+    \left(1 + \frac{C\sqrt{M_1}}{R\sqrt{S Y}}\right)^{\!\theta_{\max}}
+    \|w_{r, s} A_{r, s}\|_2 \\
+    &\qquad\qquad \times \sqrt{R S M} \left(\frac{C^2}{R}(M + R S)(N + R S) + M N\right)^{1/2}.
+  \end{aligned}
+  \end{equation}
+  \item[\textup{(ii)}] \textup{(Incomplete Kloosterman fractions)}
+  \begin{equation}\label{eq:Kl-inc-Zi}
+  \begin{aligned}
+    &\sum_{\substack{\N(r) \sim R,\ \N(s) \sim S \\ (r, s) \sim 1}} w_{r, s}
+    \sum_{\N(n) \sim N} a_{n, r, s}
+    \sum_{\substack{c, d \in \OO \\ (r d, s c) \sim 1}} \Phi_{r, s}(n, d, c)\, \e_{\C}\!\left(n\frac{\overline{r d}}{s c}\right) \\
+    &\quad \ll_\ep (R S N C D Z)^{O(\ep)}\, \|w_{r, s} A_{r, s}\|_2
+    \left(D^2 N R + \left(1 + \frac{C^2}{R^2 S Y}\right)^{\!\theta_{\max}} C S (C + D R)(R S + N)\right)^{1/2}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), we follow~\cite[Proposition~3.6]{Pas25} using Watt's Kuznetsov trace formula~\cite[Corollary to Theorems~1 and~2, (1.2.15)]{Wat13} for the cusp pair $(\infty, 1/s)$ on $\Gamma_0(r s)$ (with $c_{\mathrm{Kuz}} = c s \sqrt{r}$ of norm $C S R^{1/2}$ and Bessel parameter $X = \frac{C S\sqrt{R}}{\sqrt{M N}}$). Separating $m_1, m_2, n, c$ by Fourier inversion (incurring $Z^{O(\ep)}$), the non-exceptional spectrum is bounded by Watt's unweighted spectral large sieve~\cite[Theorem~2]{Wat13} to give the regular factor $\sqrt{R S M}(\frac{C^2}{R}(M+RS)(N+RS) + MN)^{1/2}$. For the exceptional spectrum ($\nu_V \in (0, \theta_{\max}]$), we apply Cauchy--Schwarz across $(r, s, V)$, weighting the $m_1 m_2$ factor at cusp $\infty$ by $X_1^{\nu_V}$ with $X_1 = \frac{(R S)^2}{M_1^2 M_2}$ (handled by Proposition~\ref{prop:LS-mult-Zi}, i.e., Watt's Theorem~9!) and the $n$ factor at cusp $1/s$ by $X_2^{\nu_V}$ with $X_2 = \frac{R S}{N} Y$ (handled by $\mathrm{LS}_{\Z[i]}$). Using $X^{\nu_V} \le \bigl(1 + \frac{X}{\sqrt{X_1 X_2}}\bigr)^{\theta_{\max}} X_1^{\nu_V/2} X_2^{\nu_V/2}$ yields the exact exceptional factor
+\[
+  \frac{X}{\sqrt{X_1 X_2}}
+  = \frac{C S\sqrt{R}}{\sqrt{M_1 M_2 N}} \cdot \frac{M_1\sqrt{M_2}}{R S} \cdot \frac{\sqrt{N}}{\sqrt{R S Y}}
+  = \frac{C\sqrt{M_1}}{R\sqrt{S Y}}.
+\]
+For~(ii), we apply 2D Gaussian Poisson summation in $d \in \OO$ modulo $s c$ (split into congruence classes $d \equiv x \pmod{s c}$ with $(x, s c) \sim 1$). The zero-frequency term ($\ell = 0$) contributes $O(D \sqrt{N R}\,\|w_{r, s} A_{r, s}\|_2)$ by the trivial Ramanujan-sum bound and Cauchy--Schwarz over $(r, s, n)$. By smooth radial decay of the 2D Fourier transform of $\Phi_{r, s}$, the nonzero frequencies $\ell \in \OO \setminus \{0\}$ truncate at $\N(\ell) \le (C S / D) Z^{O(\ep)}$ (with negligible tail $O(Z^{-100})$) and decompose into $O(\log Z)$ dyadic norm annuli $\N(\ell) \sim L \le C S / D$, producing complete Gaussian Kloosterman sums $S_{\Z[i]}(\ell\overline{r}, n; s c)$ weighted by $(D / \N(s c))$. Applying Watt's Kuznetsov trace formula~\cite[(1.2.15)]{Wat13} for $(\infty, 1/s)$ on $\Gamma_0(r s)$ gives Bessel parameter $X = \frac{C S\sqrt{R}}{\sqrt{L N}}$. On the exceptional spectrum ($\nu_V \in (0, \theta_{\max}]$), Cauchy--Schwarz with $X_1 = (R S)^2 / L$ at cusp $\infty$ (bounded by Watt's Theorem~8~\cite[(1.3.12)]{Wat13} for the smooth single variable $\ell$ of norm $L$) and $X_2 = R S Y / N$ at cusp $1/s$ (bounded by $\mathrm{LS}_{\Z[i]}$) yields
+\[
+  \frac{X}{\sqrt{X_1 X_2}}
+  = \frac{C S\sqrt{R}}{\sqrt{L N}} \cdot \frac{\sqrt{L}}{R S} \cdot \frac{\sqrt{N}}{\sqrt{R S Y}}
+  = \frac{C}{R\sqrt{S Y}},
+\]
+whose square inside the outer square root is $\bigl(1 + \frac{C^2}{R^2 S Y}\bigr)^{\theta_{\max}}$, matching~\eqref{eq:Kl-inc-Zi} (cf.~\cite[Proposition~3.5]{Pas25}).
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:primes-58} and~\ref{thm:smooth-58}}\label{sec:level-58}
+
+\subsection{Proof of Theorem~\ref{thm:primes-58} (Gaussian primes at \texorpdfstring{$5/8$, $3/5$, and $\bm{\vartheta}(t_1, t_2, t_3)$}{5/8, 3/5, and vartheta})}
+By the Gaussian dispersion reduction developed in~\cite[Section~4]{Arz26g} (Heath-Brown's identity on $\OO = \Z[i]$ for $k = 3$, smooth-part pruning via Rankin's trick to rough moduli $r = q_2' q_3'$ and small smooth part $d = q_2'' q_3''$ of norm $\le y_0^2$, Linnik dispersion with 2D Gaussian Poisson summation, zero-frequency cancellation via Dirichlet characters and Huxley's multiplicative large sieve~\cite{Hux68}, Gaussian B\'ezout reciprocity, and 1D Mellin norm separation), establishing~\eqref{eq:primes-58} for $Q = Q_1 Q_2 Q_3$ reduces to bounding the bilinear dispersion exponential sum $\mathcal{W}_{\Z[i]}$ of~\cite[Lemma~4.4]{Arz26g} with $(Q, R, S) = (Q_1, Q_3, Q_2)$ under the three Selberg-free inequalities
+\begin{equation}\label{eq:system-58}
+  Q_1 \le N X^{-\delta}, \qquad N^2 Q_2 Q_3^2 \le X^{1 - \delta}, \qquad N^2 Q_2^5 Q_3^2 \le X^{2 - \delta}
+\end{equation}
+(note that the exceptional-spectrum inequality $(N Q_3/Q_2)^{2\theta_{\max}} N Q_1 Q_2^5 Q_3^2 < X^{2-14\ep}$ of~\cite[(4.5)]{Arz26g} is \emph{completely eliminated}).
+
+We give the complete parameter verification showing that Proposition~\ref{prop:Kl-Zi}(i) and Corollary~\ref{cor:LS-add-Zi} yield $\mathcal{W}_{\Z[i]} \ll N^2/(Q_1 X^\ep)$ throughout~\eqref{eq:system-58}:
+\begin{enumerate}
+  \item \emph{Cauchy--Schwarz and 2D Poisson completion:} Writing $n_1 - n_2 = f d q$ with $\N(f) \sim F \ll N / Q_1$, separating $\N(r_1 s_1) \le B_1$ by 1D Fourier inversion, applying Cauchy--Schwarz in $(f, n_1, n_2, r_1, r_2, s_2)$, combining $b = n_2 r_1$ ($\N(b) \sim B \le N Q_3$) and $c = n_1 r_2 s_2$ ($\N(c) \sim C \le N Q_3 Q_2$), and expanding the square yields a diagonal ($h_1 s_1 = h_2 s_2$) bounded by $O(N^2 Q_2 Q_3^2 / X)$ relative to the target (acceptable by $N^2 Q_2 Q_3^2 \le X^{1 - \delta}$). On the off-diagonal ($h_1 s_1 \neq h_2 s_2$), 2D Gaussian Poisson summation in $b \in \OO$ modulo $c$ introduces a smooth dual variable $m \in \OO$ of norm $\N(m) \sim M_2 \le (C / B) X^{\ep} \asymp Q_2 X^{\ep}$ and produces complete Gaussian Kloosterman sums $S_{\Z[i]}(m\overline{s_1 s_2},\, a f(h_1 s_1 - h_2 s_2);\, c)$ with $R_{\mathrm{Kl}} := \N(s_1 s_2) \asymp Q_2^2$ and $S_{\mathrm{Kl}} = 1$.
+  \item \emph{Moving $f$ across the Kloosterman sum:} Removing $(f, c) = g$ via dyadic splitting in primary divisors $g \mid (f, c)$ (which reduces $(F, C)$ to $(F/\N(g), C/\N(g))$ and strictly improves every norm ratio below) and applying the exact shift identity~\eqref{eq:Kl-shift-Zi},
+  \[
+    S_{\Z[i]}\bigl(m\overline{s_1 s_2},\, a f(h_1 s_1 - h_2 s_2);\, c\bigr)
+    = S_{\Z[i]}\bigl(f m\overline{s_1 s_2},\, a(h_1 s_1 - h_2 s_2);\, c\bigr),
+  \]
+  places the smooth multiplicative convolution $f \cdot m$ ($M_1 = F$, $M_2 = C/B$, $M = F C / B$) at cusp $\infty$ and the pure additive dispersion sequence
+  \[
+    a_n := \sum_{a(h_1 s_1 - h_2 s_2) = n} \Phi_1\!\left(\frac{\N(h_1)}{H'}\right) \Phi_2\!\left(\frac{\N(h_2)}{H'}\right) \e_{\C}(\cdots)
+  \]
+  (with $\N(n) \sim N_{\mathrm{Kl}} \ll H' Q_2$ and $H' \asymp N Q_1 Q_2^2 Q_3^2 / X$) at cusp $1$.
+  \item \emph{Verification of all spectral regimes:} Applying Proposition~\ref{prop:Kl-Zi}(i) with Watt's Theorem~9 on $f \cdot m$ and Corollary~\ref{cor:LS-add-Zi} on $a_n$ (which supplies $Y \gg \max\bigl(1,\, \frac{N_{\mathrm{Kl}} H'}{(H' + Q_2) Q_2 \min_i T_{H'}^{\Z[i]}(\alpha_i)}\bigr) \gg \frac{H'}{Q_2^{1/2}}$ on the generic range and $Y \gg H'$ on the critical boundary $H' \asymp Q_2$) multiplies the regular Kuznetsov bound $\mathcal{B}_{\mathrm{reg}}$ by the exceptional factor $\bigl(1 + \frac{C\sqrt{F}}{Q_2^2 \sqrt{Y}}\bigr)^{\theta_{\max}}$. Checking the two terms inside $\mathcal{B}_{\mathrm{reg}} = \sqrt{R_{\mathrm{Kl}} M}\bigl(\frac{C^2}{R_{\mathrm{Kl}}}(M + R_{\mathrm{Kl}})(N_{\mathrm{Kl}} + R_{\mathrm{Kl}}) + M N_{\mathrm{Kl}}\bigr)^{1/2}$:
+  \begin{itemize}
+    \item The non-exceptional bound requires $N^2 Q_2 Q_3^2 \le X^{1-\delta}$ and $N Q_1 Q_2^5 Q_3^2 \le X^{2-\delta}$, both guaranteed by~\eqref{eq:system-58} (since $Q_1 \le N X^{-\delta}$ implies $N Q_1 Q_2^5 Q_3^2 \le N^2 Q_2^5 Q_3^2 \le X^{2-\delta}$).
+    \item For the exceptional factor, substituting $C \le N Q_2 Q_3$, $F \le N / Q_1$, and $Y \gg H' = N Q_1 Q_2^2 Q_3^2 / X$ gives
+    \[
+      \frac{C^2 F}{Q_2^4 Y}
+      \;\ll\; \frac{N^2 Q_2^2 Q_3^2 \cdot (N / Q_1)}{Q_2^4 \cdot (N Q_1 Q_2^2 Q_3^2 / X)}
+      \;=\; \frac{X N^2}{Q_1^2 Q_2^4}.
+    \]
+    Multiplying the exceptional factor $\bigl(\frac{X N^2}{Q_1^2 Q_2^4}\bigr)^{\theta_{\max}}$ against the regular slack $\bigl(\frac{N Q_1 Q_2^5 Q_3^2}{X^2}\bigr)$ produces, in the critical regime ($Q_1 \approx N$, $Q_2 \approx Q^2 / X$, $Q_3 \approx X / (Q N)$),
+    \[
+      \left(\frac{X^5}{Q^8}\right)^{\theta_{\max}} \frac{Q^8}{X^5} \;<\; 1
+      \qquad \Longleftrightarrow \qquad
+      Q \;<\; X^{\frac{5 - 5\theta_{\max}}{8 - 8\theta_{\max}}} \;=\; X^{5/8},
+    \]
+    \emph{identically independent of $\theta_{\max} \in [0, 1)$} (certified in Lean~4 as \texttt{selberg\_\allowbreak cancellation\_\allowbreak five\_\allowbreak eighths}). For general $F = N / Q_1 \ge 1$ and $B \le N Q_3$, the full bilinear parameter inequality reduces solely to the norm exponents of $(N, Q_1, Q_2, Q_3, F, C, B, H')$, matching~\cite[Lemma~4.2 and Proposition~4.3]{Pas25} under~\eqref{eq:system-58}.
+  \end{itemize}
+\end{enumerate}
+
+Now we deduce all three parts of Theorem~\ref{thm:primes-58} from~\eqref{eq:system-58} together with the Gaussian divisor estimate~\cite[Proposition~2.2]{Arz26g} (valid for $Q \le (X/M)^{2/3 - 3\ep}$):
+\begin{itemize}
+  \item \emph{Part~(i) ($\bm{\vartheta} = \frac58 - \ep$):} For $X^\ep \le N \le X^{1/3 + \ep}$ and $Q = X^{5/8 - 10\ep}$, set $Q_1 := N X^{-\delta}$, $Q_2 := X^{1/4 - 3\delta}$, $Q_3 := Q / (Q_1 Q_2) = X^{3/8 - 6\delta}/N$. Then $N^2 Q_2 Q_3^2 = X^{1 - 15\delta} < X^{1 - \delta}$ and $N^2 Q_2^5 Q_3^2 = X^{2 - 27\delta} < X^{2 - \delta}$, verifying~\eqref{eq:system-58}.
+  \item \emph{Parts~(ii) and~(iii) (UFD ideal norm-splitting reduction):} Because $\OO = \Z[i]$ is a unique factorization domain with completely multiplicative ideal norm $\N(\mathfrak{d}_1 \mathfrak{d}_2) = \N(\mathfrak{d}_1)\N(\mathfrak{d}_2)$, every squarefree ideal $\mathfrak{d} = \mathfrak{p}_1 \cdots \mathfrak{p}_r \in \mathcal{D}_{\Z[i]}^{\mathrm{well}}(D)$ is uniquely encoded by its ordered prime-ideal factor sequence and real norm-exponent tuple $(t_1, \dots, t_r) \in \R_{\ge 0}^r$ ($t_i = \log_X \N(\mathfrak{p}_i)$, $t_1 \ge \cdots \ge t_r$, $\sum_{j < m} t_j + 2 t_m < \vartheta$ for every $m \le r$). A factorization $\mathfrak{d} = \mathfrak{d}_1 \mathfrak{d}_2 \mathfrak{d}_3$ satisfies~\eqref{eq:system-58} at a given bilinear range $N = X^\nu$ if and only if the index partition $\{1, \dots, r\} = I_1 \sqcup I_2 \sqcup I_3$ satisfies
+  \[
+    \sum_{i \in I_1} t_i \le \nu - \delta, \qquad
+    2\nu + \sum_{i \in I_2} t_i + 2\sum_{i \in I_3} t_i \le 1 - \delta, \qquad
+    2\nu + 5\sum_{i \in I_2} t_i + 2\sum_{i \in I_3} t_i \le 2 - \delta.
+  \]
+  In particular, the condition for $\mathfrak{d}$ to admit a valid factor $\mathfrak{d}_2$ with $\log_X \N(\mathfrak{d}_2)$ inside the critical interval $[v, u] := [2\vartheta - 1,\, \frac{2 - 2\vartheta}{3}]$ (certified in Lean~4 as \texttt{critical\_\allowbreak interval\_\allowbreak and\_\allowbreak balance\_\allowbreak point}) depends solely on the real tuple $(t_1, \dots, t_r)$ and is identical to the rational exponent problem solved in~\cite[Propositions~5.1 and~5.4]{Pas25}. Specifically, at $\vartheta = \frac35$ we have $[v, u] = [\frac15, \frac{4}{15}]$ and every upper-bound linear sieve ideal $\mathfrak{d} \in \mathcal{D}_{\Z[i]}^{\mathrm{well},+}(X^{3/5 - \ep})$ (which has even parity $r$ and $\sum_{i < m} t_i + 2t_m < \frac35$) admits a subset sum in $[\frac15, \frac{4}{15}]$, proving~(ii); and for arbitrary $t_1, t_2, t_3$, greedy subset-sum packing yields $\bm{\vartheta}(t_1) = \min(\frac{1+t_1}{2}, 1 - \frac32 t_1)$ and $\bm{\vartheta}(t_1, t_2, t_3)$, proving~(iii). This completes the proof of Theorem~\ref{thm:primes-58}. \qed
+\end{itemize}
+
+\subsection{Proof of Theorem~\ref{thm:smooth-58} (Smooth Gaussian integers at \texorpdfstring{$5/8$}{5/8})}
+We prove~\eqref{eq:smooth-58} and~\eqref{eq:consec-smooth-Zi} over $\OO = \Z[i]$ directly from Proposition~\ref{prop:Kl-Zi}(ii) (incomplete Kloosterman fractions) and Corollary~\ref{cor:LS-add-Zi}, transferring Drappeau's small-conductor character separation~\cite{Dra15} and Pascadi's triple convolution estimate~\cite[Section~6]{Pas25} to $\Z[i]$.
+
+\emph{Step 1 (Small-conductor projector and Gaussian triple convolution bound).}
+For a nonzero ideal $\mathfrak{q} \subseteq \OO$ and $\eta > 0$, define the Gaussian small-conductor character projector
+\[
+  \omega_\eta(\alpha; \mathfrak{q}) := \sum_{\substack{\chi \text{ primitive} \\ \mathrm{cond}(\chi) \mid \mathfrak{q},\ \N(\mathrm{cond}(\chi)) \le X^\eta}} \chi(\alpha),
+\]
+where $\chi$ runs over Dirichlet characters on $(\OO/\mathfrak{q})^\times$ that are trivial on $\OO^\times = \{\pm 1, \pm i\}$ (characters nontrivial on $\OO^\times$ vanish identically upon summing over the four associates $\OO^\times \alpha$ inside the disk $\N(\alpha) \le X$). By the number-field smooth-integer asymptotic of Krause~\cite{Kra90} ($\Psi_{\Z[i]}(X, Y) = (\pi + o(1)) X\,\varrho(u)$, since $\operatorname{Res}_{s=1}\zeta_{\Q(i)}(s) = \frac{\pi}{4}$ and $|\OO^\times| = 4$) and the zero-free region for Hecke $L$-functions of $\Q(i)$ (the $\Q(i)$ analogue of Harper's smooth-number character bound~\cite[Lemme~5]{Dra15}), the contribution of non-principal characters of conductor $\le X^\eta$ is bounded by $O_{a, A, \ep}(\Psi_{\Z[i]}(X, Y)(\log X)^{-A})$ whenever $Y \in [(\log X)^C, X^{1/C}]$ for sufficiently large $C = C(a, A, \ep)$.
+
+It therefore suffices to prove a power saving $O_\ep(X^{1-\delta/2})$ for the large-conductor remainder
+\begin{equation}\label{eq:smooth-large-Zi}
+  \sum_{\substack{\N(\mathfrak{q}) \sim R \\ (\mathfrak{q}, (a)) = \OO}} \lambda_{\mathfrak{q}}
+  \sum_{\substack{\N(m) \sim M,\ \N(n) \sim N,\ \N(\ell) \sim L}} \alpha_m \beta_n \gamma_\ell
+  \left(\1_{m n \ell \equiv a \pmod{\mathfrak{q}}} - \frac{\1_{(m n \ell, \mathfrak{q}) = \OO}}{\varphi_{\Z[i]}(\mathfrak{q})}\,\omega_\eta(m n \ell\overline{a}; \mathfrak{q})\right)
+  \ll_\ep X^{1 - \delta},
+\end{equation}
+where $M N L \asymp X$, $|\alpha_m|, |\beta_n|, |\gamma_\ell|, |\lambda_{\mathfrak{q}}| \le 1$, and $(M, N, L, R)$ satisfy
+\begin{equation}\label{eq:smooth-conds-Zi}
+\begin{gathered}
+  X^\ep \le N, \qquad N L \le X^{2/3 - 5\ep}, \qquad L \le X^{-\ep} M, \qquad M \le R \le X^{-\ep} N L, \\
+  N^2 L^3 \le X^{1 - \ep} R, \qquad N^{7 - 4\theta_{\max}} L^{4 - \theta_{\max}} \le X^{2 - 2\theta_{\max} - \ep} R^{2 + \theta_{\max}}.
+\end{gathered}
+\end{equation}
+To prove~\eqref{eq:smooth-large-Zi} under~\eqref{eq:smooth-conds-Zi}, we apply Linnik's dispersion method over $\OO = \Z[i]$ to the smooth outer variable $m$ ($\N(m) \sim M$), expand the square in $m$, evaluate the $m$-sum by 2D Gaussian Poisson summation modulo $q_1 q_2$ (whose zero frequency cancels the $\omega_\eta$ main term up to $O(X^{1-\delta})$ by Huxley's multiplicative large sieve~\cite{Hux68} over conductors $> X^\eta$), apply Gaussian B\'ezout reciprocity $\overline{n_1}/(q n_2) \equiv -\overline{q n_2}/n_1 \pmod 1$ in the off-diagonal congruence, and invoke Proposition~\ref{prop:Kl-Zi}(ii) (incomplete Kloosterman fractions) together with Corollary~\ref{cor:LS-add-Zi} on the additive dispersion sequence $a_h$ (with $R_{\mathrm{Kl}} = N^2$, $S_{\mathrm{Kl}} = 1$, $C = R$, $D = L$, $H' \asymp R / M$, and $Y \gg H'$). In the resulting bound (matching~\cite[Proposition~6.3]{Pas25} verbatim in norms), the diagonal requires $R \ll X^{-\ep} M^2 N L$, the regular spectrum requires $N^2 L^3 \le X^{1-\ep} R$, and the exceptional spectrum requires $N^{7-4\theta_{\max}} L^{4-\theta_{\max}} \le X^{2-2\theta_{\max}-\ep} R^{2+\theta_{\max}}$, establishing~\eqref{eq:smooth-large-Zi}.
+
+\emph{Step 2 (Flexible factorization of smooth Gaussian integers and Selberg cancellation).}
+Because $\OO = \Z[i]$ is a UFD, every $Y$-smooth Gaussian integer $\alpha$ ($\N(\alpha) \le X$, $P^+(\alpha) \le Y \le X^\ep$) factors iteratively as $\alpha = m \cdot n \cdot \ell$ ($m, n$ primary, $\ell \in \OO$) with prescribed norm cutoffs up to factors $Y \le X^\ep$. For any dyadic range $X^{1/2 - \ep/10} \le R \le X^{5/8 - 100\ep}$ (smaller $R$ follow from Bombieri--Vinogradov over $\Z[i]$), set
+\[
+  M_0 := \frac{X^{1 - 10\ep}}{R}, \qquad N_0 := \frac{R^2}{X^{1 - 40\ep}}, \qquad L_0 := \frac{X^{1 - 30\ep}}{R},
+\]
+so that $M_0 N_0 L_0 = X$ and every $(M, N, L)$ within a factor $Y \le X^\ep$ of $(M_0, N_0, L_0)$ satisfies~\eqref{eq:smooth-conds-Zi}. Indeed, the last two inequalities of~\eqref{eq:smooth-conds-Zi} become
+\[
+  \frac{X R}{N_0^2 L_0^3} = X^{10\ep}, \qquad
+  \frac{X^{2 - 2\theta_{\max}} R^{2 + \theta_{\max}}}{N_0^{7 - 4\theta_{\max}} L_0^{4 - \theta_{\max}}}
+  = \frac{X^{5(1 - \theta_{\max}) - (160 - 130\theta_{\max})\ep}}{R^{8(1 - \theta_{\max})}}
+  \;\ge\; X^{100\ep}
+\]
+for every $R \le X^{5/8 - 100\ep}$, \emph{again canceling $\theta_{\max} \in [0, 1)$ identically!} Summing over $O(\log X)$ dyadic ranges $R \le X^{5/8 - \ep}$ and noting $X^{1 - \delta/2} \ll_\delta \Psi_{\Z[i]}(X, Y) Y^{-\delta/4}$ for large $C$ yields~\eqref{eq:smooth-58}.
+
+\emph{Step 3 (Smooth moduli and consecutive smooth Gaussian integers).}
+For any $Y$-smooth moduli $\mathfrak{q}$ ($\N(\mathfrak{q}) \sim Q \le X^{5/8 - \ep}$, $P^+(\mathfrak{q}) \le Y$), separating $S_{\mathrm{small}}$ ($\mathrm{cond}(\chi) \le X^\eta$) and $S_{\mathrm{large}}$ as above gives the $\Z[i]$ analogue of~\cite[Theorem~7.1]{Pas25}: in $S_{\mathrm{large}}$ we drop the smoothness constraint on $\mathfrak{q}$, bound $\tau_k(\mathfrak{q}) \ll \N(\mathfrak{q})^{o(1)}$, and apply~\eqref{eq:smooth-large-Zi} to obtain $S_{\mathrm{large}} \ll_\ep X^{1 - \delta/3}$, which is $\ll \Psi_{\Z[i]}(X, Y)\Psi_{\Z[i]}(Q, Y) / (Q (\log X)^A)$ since $X^{1-\delta/10} \ll_\delta \Psi_{\Z[i]}(X, Y) Y^{-\delta/20}$ and $Q^{1-\delta/10} \ll_\delta \Psi_{\Z[i]}(Q, Y)$ for $Y \ge (\log X)^C$. Applying the upper-bound sieve for smooth numbers of de la Bret\`eche--Drappeau~\cite[Proposition~3.1 and Th\'eor\`eme~4.1]{BD20} (whose sifting divisors $\mathfrak{q} \mid (\alpha + h)$ are $Y$-smooth of norm $\le Q = X^{5/8 - \ep}$, and whose combinatorics depends solely on prime-ideal norms in the UFD $\OO = \Z[i]$) to the shifted set $\{\alpha + h : 0 < \N(\alpha) \le X,\ P^+(\alpha) \le Y\}$ yields
+\begin{align*}
+  \#\{\alpha \in \OO : 0 < \N(\alpha) \le X,\ P^+(\alpha) \le Y,\ P^+(\alpha + h) \le Y\}
+  &\;\ll_{h, \ep}\; \Psi_{\Z[i]}(X, Y)\,\varrho(u)^{5/8 - \ep} \\
+  &\;\ll_{h, \ep}\; X\,\varrho(u)^{1 + 5/8 - \ep},
+\end{align*}
+establishing~\eqref{eq:consec-smooth-Zi}. \qed
+
+\section{Proofs of Theorems~\ref{thm:twins-3203} and~\ref{thm:chen-58}}\label{sec:twins-chen}
+
+Fix an even Gaussian shift $h \in (1+i)\OO \setminus \{0\}$ and put $\mathcal{A} := \{\varpi + h : \varpi \in \OO \text{ prime},\ \N(\varpi) \le X\}$. As proved in~\cite[(2.2)--(2.3)]{Arz26g}, the sifting product $V(z; h) = \prod_{\N(\mathfrak{p}) < z,\, \mathfrak{p} \nmid (h)} (1 - (\N(\mathfrak{p}) - 1)^{-1})$ has sieve dimension $\kappa = 1$ and satisfies
+\begin{equation}\label{eq:AVz-58}
+  |\mathcal{A}|\, V(X^\alpha; h) = \bigl(1 + o(1)\bigr)\,\frac{e^{-\gamma}}{\alpha}\,\Pi_{\Z[i]}(X; h).
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:twins-3203} (Gaussian twin primes below \texorpdfstring{$3.203$}{3.203})}
+\begin{enumerate}
+  \item[\textup{(i)}] Applying the upper-bound well-factorable linear sieve at $s = 2$ ($z = X^{\vartheta^+/2} = X^{3/10}$) with level $Q = X^{3/5 - \ep}$ (Theorem~\ref{thm:primes-58}(ii)) and $F(2) = e^\gamma$ in~\eqref{eq:AVz-58} gives
+  \[
+    \pi_{2, \Z[i]}(X; h) \;\le\; \bigl(F(2) + o(1)\bigr)\,|\mathcal{A}|\,V(X^{3/10}; h)
+    \;=\; \left(\frac{10}{3} + o(1)\right)\Pi_{\Z[i]}(X; h).
+  \]
+  \item[\textup{(ii)}] By the sieve transfer principle verified in~\cite[\S5.1]{Arz26g} (identical dimension $\kappa = 1$, identical normalization~\eqref{eq:AVz-58}, Wu's saving $H_2^{\mathrm{Wu}}$ supported on well-factorable weights of level $\ge \frac47$ covered by Theorem~\ref{thm:primes-58}(ii)--(iii), and identical Buchstab integrals $I_9, \dots, I_{21}$ by Landau's Prime Ideal Theorem for $\Q(i)$), substituting Theorem~\ref{thm:primes-58}(iii) ($\bm{\vartheta}(t)$ and $\bm{\vartheta}(t_1, t_2, t_3)$ with $\mu_0 = \frac14$) into~\cite[Proposition~7.1]{Lic23} and~\cite[Proof of Corollary~1.2]{Pas25} yields
+  \[
+    \pi_{2, \Z[i]}(X; h) \;\le\; \bigl(1 + o(1)\bigr)\,\frac{\Pi_{\Z[i]}(X; h)}{5 e^\gamma}
+    \left(\sum_{n=1}^8 G_n - H_2^{\mathrm{Wu}} + G(\mu)\sum_{n=9}^{21} I_n\right).
+  \]
+  At parameters $\rho = 0.275$, $\tau_3 = 0.24589$, $\tau_2 = 0.211$, $\tau_1 = 0.163$, $\rho' = 0.12313$, $\mu = 0.210$, and $\ep_0 = 0.002$, independent Gauss--Legendre integration of all $23$ integrals in \texttt{verify\_\allowbreak exponents\_\allowbreak distribution\_\allowbreak Zi.py} gives:
+  \begin{center}
+  \begin{tabular}{@{}rrrrrrrr@{}}
+    \toprule
+    $G_1$ & $G_2$ & $G_3$ & $G_4$ & $G_5$ & $G_6$ & $G_7$ & $G_8$ \\
+    \midrule
+    $38.8992$ & $-5.8863$ & $-4.1312$ & $-5.2018$ & $1.8404$ & $0.6287$ & $0.4200$ & $0.9137$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  with $\sum_{n=1}^8 G_n = 27.4827$, $H_2^{\mathrm{Wu}} = 0.018258$, $G(\mu) = 5.83932$, and $\sum_{n=9}^{21} I_n = 0.180677$, yielding
+  \[
+    \pi_{2, \Z[i]}(X; h) \;\le\; (3.20250 + o(1))\,\Pi_{\Z[i]}(X; h) \;\le\; (3.203 + o(1))\,\Pi_{\Z[i]}(X; h),
+  \]
+  matching Pascadi's~\cite[Corollary~1.2]{Pas25} ($3.20254$) to five significant digits. \qed
+\end{enumerate}
+
+\subsection{Proof of Theorem~\ref{thm:chen-58} (Quantitative Chen's theorem in \texorpdfstring{$\Z[i]$}{Z[i]})}
+Fix $\alpha := 0.1095 \in (0, \frac17)$ and $\beta := \frac13$. By the combinatorial Chen weight inequality (\texttt{chen\_weight\_inequality} in Lean~4), $\pi_{1, 2, \Z[i]}(X; h) \ge T_1 - T_2 - T_3 - O(X^{1-\alpha})$ with $T_1, T_2, T_3$ as in~\cite[\S5.2]{Arz26g}:
+\begin{itemize}
+  \item \emph{Lower bound on $T_1$:} By Lean~4's \texttt{simplex\_level\_five\_eighths}, for all $0 \le t_3 \le t_2 \le t_1 \le \alpha \le \frac17$ we have $\frac{1+t_1}{2} \le \frac{5 - 3\alpha}{8} \le \min\bigl(\frac{5 - 3t_3}{8},\, 1 - 2t_2\bigr)$, so Theorem~\ref{thm:primes-58}(iii) gives level $\bm{\vartheta}_1 = \frac{5 - 3\alpha}{8} - \ep = 0.5839375 - \ep$, whence
+  \[
+    T_1 \;\ge\; \bigl(1 - o(1)\bigr)\,\frac{e^{-\gamma}}{\alpha}\, f\!\left(\frac{\bm{\vartheta}_1}{\alpha}\right) \Pi_{\Z[i]}(X; h) \;\ge\; (5.1238 - o(1))\,\Pi_{\Z[i]}(X; h).
+  \]
+  \item \emph{Upper bound on $T_2$:} For each prime ideal $\mathfrak{p}$ of norm $X^t$ ($t \in [\alpha, \frac13]$), Theorem~\ref{thm:primes-58}(iii) and \texttt{simplex\_level\_five\_eighths} supply the exact piecewise level
+  \[
+    \bm{\vartheta}_2(t) := \begin{cases}
+      \max\!\left(\dfrac{1+t}{2},\; \dfrac{5 - 3\alpha}{8}\right) & \text{if } t \le \dfrac{1}{4}, \\[8pt]
+      1 - \dfrac{3}{2} t & \text{if } t > \dfrac{1}{4},
+    \end{cases}
+  \]
+  yielding $T_2 \le \bigl(\frac{e^{-\gamma}}{2\alpha} \int_{0.1095}^{1/3} F\bigl(\frac{\bm{\vartheta}_2(t) - t}{\alpha}\bigr)\frac{dt}{t} + o(1)\bigr)\Pi_{\Z[i]}(X; h) \le (3.2905 + o(1))\,\Pi_{\Z[i]}(X; h)$.
+  \item \emph{Upper bound on $T_3$:} Sifting the bilinear Chen-switched set $\mathcal{B} = \{p_1 p_2 p_3 - h\}$ ($X^\alpha \le \N(p_1) < X^{1/3} \le \N(p_2) \le \N(p_3)$) uses \emph{upper-bound} linear sieve weights $\widetilde{\lambda}^+$ at $s = 2$. Because $\mathcal{B}$ is already a Siegel--Walfisz bilinear convolution with $n = p_1 \in [X^\alpha, X^{1/3}]$, Theorem~\ref{thm:primes-58}(ii) applies directly with level $\bm{\vartheta}_3 = \frac{3}{5} - \ep$, yielding
+  \[
+    T_3 \;\le\; \left(\frac{5}{3} \int_{0.1095}^{1/3} \frac{\log(2 - 3u)}{u(1 - u)}\,du + o(1)\right)\Pi_{\Z[i]}(X; h) \;\le\; (0.7301 + o(1))\,\Pi_{\Z[i]}(X; h).
+  \]
+\end{itemize}
+Subtracting gives $\pi_{1, 2, \Z[i]}(X; h) \ge (5.1238 - 3.2905 - 0.7301 - o(1))\,\Pi_{\Z[i]}(X; h) = (1.1032 - o(1))\,\Pi_{\Z[i]}(X; h)$ (exact numerical value $1.103275$ in \texttt{verify\_\allowbreak exponents\_\allowbreak distribution\_\allowbreak Zi.py}). \qed
+
+\section{Computational and Formal Verification}\label{sec:verification}
+
+Two independent verification artifacts accompany this manuscript:
+\begin{enumerate}
+  \item \texttt{scripts/verify\_\allowbreak exponents\_\allowbreak distribution\_\allowbreak Zi.py}: verifies symbolically in SymPy the exact Selberg-free identity $\frac{5 - 5\theta}{8 - 8\theta} = \frac58$, the smooth triple-convolution identity $(X^5/R^8)^{1-\theta}$, the Watt Theorem~9 reduction $(M_1^2 M_2)(M_1 + M_2) - N^2 = M_1^3 M_2 > 0$, the 2D $L^1$ scaling $1 + H/L$, and the critical interval $[2\vartheta - 1, \frac{2 - 2\vartheta}{3}]$; verifies directly over $\Z[i]$ the Kloosterman shift identity~\eqref{eq:Kl-shift-Zi} to $1.12 \times 10^{-13}$ and finite modular hyperbola counts in disks; and recomputes all $23$ Wu--Lichtman--Pascadi integrals ($3.20250 \le 3.203$), the direct $s = 2$ bound $\frac{10}{3}$, and the Chen lower bound $1.103275 \ge 1.1032$.
+  \item \texttt{lean/ExponentsDistributionZi.lean}: compiles under Lean~4 with Mathlib with zero \texttt{sorry}, zero warnings, and standard axioms only, formally certifying six theorems:
+  \begin{itemize}
+    \item \texttt{selberg\_cancellation\_five\_eighths} (exact identity $\frac{5 - 5\theta}{8 - 8\theta} = \frac58$);
+    \item \texttt{watt\_theorem9\_multiplicative\_implication} (Watt Theorem~9 reduction);
+    \item \texttt{critical\_interval\_and\_balance\_point} ($[v, u]$, $\mu_0 = \frac14$, $\frac35$);
+    \item \texttt{cilleruelo\_garaev\_2d\_exponents} (2D pigeonhole and $L^1$ scaling);
+    \item \texttt{simplex\_level\_five\_eighths} (3-simplex lower bound $\frac{5 - 3\alpha}{8}$);
+    \item \texttt{chen\_weight\_inequality} (combinatorial Chen weight inequality for $\beta = \frac13$).
+  \end{itemize}
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arz26g}
+L.~Arzeno,
+\emph{Level of distribution $66/107$ for Gaussian primes, twin prime upper bounds below $3.23$, and quantitative Chen's theorem in $\Z[i]$},
+Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.25557268}.
+
+\bibitem{BB11}
+V.~Blomer and F.~Brumley,
+\emph{On the Ramanujan conjecture over number fields},
+Ann. of Math. (2) \textbf{174} (2011), no.~1, 581--605.
+
+\bibitem{BFI86}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec,
+\emph{Primes in arithmetic progressions to large moduli},
+Acta Math. \textbf{156} (1986), 203--251.
+
+\bibitem{BD20}
+R.~de la Bret\`eche and S.~Drappeau,
+\emph{Niveau de r\'epartition des polyn\^omes quadratiques et crible majorant pour les entiers friables},
+J. Eur. Math. Soc. (JEMS) \textbf{22} (2020), no.~5, 1577--1624.
+
+\bibitem{CG11}
+J.~Cilleruelo and M.~Z.~Garaev,
+\emph{Concentration of points on two and three dimensional modular hyperbolas and applications},
+Geom. Funct. Anal. \textbf{21} (2011), no.~4, 892--904.
+
+\bibitem{Dra15}
+S.~Drappeau,
+\emph{Th\'eor\`emes de type Fouvry--Iwaniec pour les entiers friables},
+Compos. Math. \textbf{151} (2015), no.~5, 828--862.
+
+\bibitem{FI10}
+J.~Friedlander and H.~Iwaniec,
+\emph{Opera de Cribro},
+AMS Colloquium Publications, vol.~57, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Hux68}
+M.~N.~Huxley,
+\emph{The large sieve inequality for algebraic number fields},
+Mathematika \textbf{15} (1968), 178--187.
+
+\bibitem{Kra90}
+U.~Krause,
+\emph{Absch\"atzungen f\"ur die Funktion $\Psi_K(x, y)$ in algebraischen Zahlk\"orpern},
+Manuscripta Math. \textbf{69} (1990), 319--331.
+
+\bibitem{Lic23}
+J.~D.~Lichtman,
+\emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier},
+preprint (2023), arXiv:2309.08522.
+
+\bibitem{May25}
+J.~Maynard,
+\emph{Primes in arithmetic progressions to large moduli II: Well-factorable estimates},
+Mem. Amer. Math. Soc. \textbf{308} (2025), no.~1557 (arXiv:2006.06572).
+
+\bibitem{Pas24}
+A.~Pascadi,
+\emph{Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^2 + 1$},
+preprint (2024), arXiv:2404.04239.
+
+\bibitem{Pas25}
+A.~Pascadi,
+\emph{On the exponents of distribution of primes and smooth numbers},
+preprint (2025), arXiv:2505.00653.
+
+\bibitem{Wat95}
+N.~Watt,
+\emph{Kloosterman sums and a mean value for Dirichlet polynomials},
+J. Number Theory \textbf{53} (1995), no.~1, 179--210.
+
+\bibitem{Wat13}
+N.~Watt,
+\emph{Weighted spectral large sieve inequalities for Hecke congruence subgroups of $\SL(2, \Z[i])$},
+Funct. Approx. Comment. Math. \textbf{48} (2013), no.~2, 213--376.
+
+\bibitem{Wu04}
+J.~Wu,
+\emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem},
+Acta Arith. \textbf{114} (2004), no.~3, 215--273.
+
+\end{thebibliography}
+
+\end{document}

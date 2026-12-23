@@ -1,0 +1,8 @@
+'ExponentsDistributionZi.selberg_cancellation_five_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentsDistributionZi.watt_theorem9_multiplicative_implication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExponentsDistributionZi.critical_interval_and_balance_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentsDistributionZi.cilleruelo_garaev_2d_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentsDistributionZi.simplex_level_five_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentsDistributionZi.chen_weight_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]

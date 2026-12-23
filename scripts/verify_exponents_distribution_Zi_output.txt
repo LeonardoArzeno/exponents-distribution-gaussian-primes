@@ -1,0 +1,28 @@
+==================================================================================
+ON THE EXPONENTS OF DISTRIBUTION OF GAUSSIAN PRIMES AND SMOOTH GAUSSIAN INTEGERS
+==================================================================================
+[1] SYMBOLIC SELBERG ELIMINATION & WATT (2013) THEOREM 9 REDUCTION ON SL_2(Z[i])
+  Dispersion exc ratio C^2 F/(Q2^4 H') = N**2*X/(Q1**2*Q2**4) -> X**5/Q**8  [EXACT!]
+  Dispersion exponent (5 - 5*theta)/(8 - 8*theta) = 5/8  [EXACT, independent of theta!]
+  Smooth triple-convolution ratio = (X^5 / R^8)^(1 - theta)  [EXACT, independent of theta!]
+  Watt (2013) Thm 9 term-1 ratio X/(Q^2/N) = 1/M1 <= 1 [EXACT]
+  Watt (2013) Thm 9 term-2 surplus (M1^2 M2)(M1+M2) - N^2 = M1**3*M2 > 0 [EXACT]
+  2D Gaussian dispersion L^1 scaling: H^2 (1 + L/H) (H^-1 / L) = (H + L)/L [EXACT]
+
+[2] CRITICAL INTERVAL [v, u], BALANCE POINT mu_0 = 1/4, & 3-SIMPLEX BOUNDS
+  [v, u] = [2*vartheta - 1, 2/3 - 2*vartheta/3], u - v = 5/3 - 8*vartheta/3  |  balance: vt = 5/8, mu_0 = 1/4
+  Upper-bound linear sieve vt = 3/5 => [v, u] = [1/5, 4/15]
+  Piecewise level: vartheta(t) = min(t/2 + 1/2, 1 - 3*t/2) [EXACT]
+  3-simplex lower bound at alpha=0.1095: min vartheta = 0.591250 >= (5-3a)/8 = 0.583937 [OK]
+
+[3] FINITE Z[i] CHECKS: KLOOSTERMAN SHIFT IDENTITY & 2D CILLERUELO-GARAEV
+  Kloosterman shift S_{Z[i]}(m r^*, f n; c) = S_{Z[i]}(f m r^*, n; c): max err = 1.12e-13 [OK]
+  2D Gaussian modular hyperbola (N(c)=137, X=Y=36): exact solutions = 92 (expected ~ pi^2 XY/N(c) = 93.4) [OK]
+
+[4] INDEPENDENT ODE & GAUSS-LEGENDRE VERIFICATION OF 3.20254, 10/3, & CHEN >= 1.1032
+  Direct s=2 twin upper bound (theta+ = 3/5):  <= 10/3 = 3.333333 * Pi_{Z[i]}(X; h)
+  Wu-Lichtman-Pascadi 23 integrals:            sum(G)=27.4827, H2Wu=0.018258, G(mu)=5.83932, sum(I)=0.180677
+  Iterated twin prime upper bound in Z[i]:     <= 3.20250 <= 3.203 * Pi_{Z[i]}(X; h) [OK]
+  Quantitative Chen in Z[i] (alpha=0.1095, th3=3/5): >= 1.103275 * Pi_{Z[i]}(X; h) (T1=5.12384, T2=3.29048, T3=0.73008) [OK]
+
+ALL VERIFICATIONS PASSED
